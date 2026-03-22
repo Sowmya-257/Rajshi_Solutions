@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PVR Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #movieContainer::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+
+
+<body>
+
+    <div class="relative w-full">
+
+        <img src="./assets/images/registration-bg.png" class="w-full h-[350px] md:h-[650px] object-cover bg-gray-100" />
+
+        <img src="./assets/images/Group 26.png"
+            class="absolute right-0 top-[200px] md:top-[350px] w-[100px] md:w-[160px]" />
+
+
+        <div class="relative left-1/2 -translate-x-1/2 top-[-150px] md:top-[-300px] w-[90%] md:w-[80%] pb-10">
+
+            <h1 class="text-white text-4xl md:text-7xl text-center font-bold tracking-wide drop-shadow-lg">
+                PVR & POPUP
+            </h1>
+
+            <p class="text-white text-center mt-3 text-sm md:text-lg opacity-90">
+                Select your movies and book your experience
+            </p>
+                        
+
+            <div class="bg-white w-full rounded-2xl shadow-xl border border-gray-100" id="movieSelection">
+                <div class="mx-auto px-4 py-10">
+                    <div class="flex items-center justify-center gap-4 mb-4">
+                        <img src="./assets/images/left-arrow.png" class="w-8 md:w-10" alt="">
+                        <h2 class="font-bold text-lg md:text-3xl">PVR</h2>
+                        <img src="./assets/images/right-arrow.png" class="w-8 md:w-10" alt="">
+                    </div>
+
+                    <div id="tabs"
+                        class="flex justify-around gap-2 overflow-x-auto border-b pb-2 mb-4 text-sm md:text-xl">
+                        <button class="tab active text-[#ea5183] border-b-2 border-[#ea5183]" data-day="0">MAR
+                            26</button>
+                        <button class="tab" data-day="1">MAR 27</button>
+                        <button class="tab" data-day="2">MAR 28</button>
+                        <button class="tab" data-day="3">MAR 29</button>
+                        <button class="tab" data-day="4">MAR 30</button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+
+
+                        <!-- Movie Cards -->
+                        <div class="flex flex-col md:flex-row border-t border-gray-300 overflow-hidden">
+
+                            <div
+                                class="flex flex-row md:flex-col justify-center gap-6 items-center w-[120px] md:w-[180px] flex-shrink-0">
+                                <div class="flex mb-0 md:mb-10">
+                                    <button id="scrollLeft" class="text-2xl px-2">❮</button>
+                                    <button id="scrollRight" class="text-2xl px-2">❯</button>
+                                </div>
+                                <div
+                                    class="flex flex-row md:flex-col items-center justify-center text-sm text-gray-600 text-center md:mt-10">
+                                    <span>09:00 AM - </span> <span>12:00 PM</span>
+                                </div>
+
+                            </div>
+
+                            <div id="movieContainer" class="flex gap-0 overflow-x-auto scroll-smooth w-full py-2">
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mx-auto px-4 py-10">
+                    <div class="flex items-center justify-center gap-4 mb-4">
+                        <img src="./assets/images/left-arrow.png" class="w-8 md:w-10" alt="">
+                        <h2 class="font-bold text-lg md:text-3xl">POP PVR</h2>
+                        <img src="./assets/images/right-arrow.png" class="w-8 md:w-10" alt="">
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <div class="min-w-[700px]">
+                            <div
+                                class="grid grid-cols-[100px_300px_300px] md:grid-cols-3 text-white text-center font-semibold w-full">
+                                <div></div>
+                                <div class="py-3 bg-gray-800 border-l border-gray-600">PICTURETIME 1</div>
+                                <div class="py-3 bg-gray-800 border-l border-gray-600">PICTURETIME 2</div>
+                            </div>
+
+                            <div class="w-full" id="schedule">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full text-center">
+                        <button class="mt-6 bg-[#ea5183] text-white px-10 py-3 rounded-full shadow-md hover:shadow-lg hover:scale-105 transition" id="bookTicketBtn">
+                            Book Seat
+                        </button>
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            <div class="bg-white w-full hidden" id="ticketRegistration">
+                <div class="mx-auto px-4 py-10 bg-white">
+                    <h2 class="text-sm font-semibold mb-6 px-4 md:px-6 ">Booking Summary</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-0">
+
+                        <div class="px-4 md:px-6 md:border-r md:border-gray-300">
+                            <img src="./assets/images/movie1.png"
+                                class="h-auto w-full md:w-auto md:h-[220px] object-cover bg-gray-100" />
+
+                            <p class="mt-4 text-[#ea5183] text-xs font-semibold uppercase">
+                                Movie: Resurrection
+                            </p>
+
+                            <p class="text-xs font-semibold text-gray-700 mt-1">
+                                PVR SAKET SELECT CITY WALK
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                26 MAR 2026 | 9:00 AM - 12:00 PM<br />
+                                SCREEN 1
+                            </p>
+                        </div>
+
+                        <div class="px-4 md:px-6 md:border-r md:border-gray-300">
+                            <img src="./assets/images/movie2.png"
+                                class="h-auto w-full md:w-auto md:h-[220px] object-cover bg-gray-100" />
+
+                            <p class="mt-4 text-[#ea5183] text-xs font-semibold uppercase">
+                                Movie: The Ugly
+                            </p>
+
+                            <p class="text-xs font-semibold text-gray-700 mt-1">
+                                PVR ANUPAM - SAKET
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                27 MAR 2026 | 9:00 AM - 12:00 PM<br />
+                                SCREEN 1
+                            </p>
+                        </div>
+
+                        <div class="px-4 md:px-6 md:border-r md:border-gray-300">
+                            <img src="./assets/images/movie3.png"
+                                class="h-auto w-full md:w-auto md:h-[220px] object-cover bg-gray-100" />
+
+                            <p class="mt-4 text-[#ea5183] text-xs font-semibold uppercase">
+                                Movie: Aar Paar
+                            </p>
+
+                            <p class="text-xs font-semibold text-gray-700 mt-1">
+                                PVR PACIFIC MALL - DWARKA
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                28 MAR 2026 | 9:00 AM - 12:00 PM<br />
+                                SCREEN 1
+                            </p>
+                        </div>
+
+                        <div class="px-4 md:px-6">
+                            <img src="./assets/images/short-movie.png"
+                                class="h-auto w-full md:w-auto md:h-[220px] object-cover bg-gray-100" />
+
+
+                            <p class="mt-4 text-gray-700 text-xs font-semibold uppercase">
+                                Picture Time
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                26 MAR 2026 | 12:00 PM - 2:00 PM
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-10 px-4 md:px-6 font-medium max-w-5xl mx-auto">
+
+                    <h2 class="text-lg font-semibold mb-6 tracking-wide">REGISTRATION</h2>
+
+                    <form id="ticketFromData">
+                        <div class="grid md:grid-cols-3 gap-6">
+
+                            <div>
+                                <label class="text-sm">
+                                    Firt Name<span class="text-[#ea5183]">*</span>
+                                </label>
+                                <input type="text" name="first_name" placeholder="Enter your first name"
+                                    class="mt-2 w-full border border-gray-200  px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ea5183] shadow-sm" required/>
+                            </div>
+                            <div>
+                                <label class="text-sm">
+                                    Last Name<span class="text-[#ea5183]">*</span>
+                                </label>
+                                <input type="text" name="last_name" placeholder="Enter your last name"
+                                    class="mt-2 w-full border border-gray-200  px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ea5183] shadow-sm" required/>
+                            </div>
+
+                            <div>
+                                <label class="text-sm">
+                                    Contact No.<span class="text-[#ea5183]">*</span>
+                                </label>
+                                <input type="text" name="mobile" placeholder="Mobile Number"
+                                    class="mt-2 w-full border border-gray-200  px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ea5183] shadow-sm" />
+                            </div>
+
+                            <div>
+                                <label class="text-sm">
+                                    Email Address<span class="text-[#ea5183]">*</span>
+                                </label>
+                                <input type="email" name="email" placeholder="Email"
+                                    class="mt-2 w-full border border-gray-200  px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ea5183] shadow-sm" />
+                            </div>
+
+                            <div>
+                                <label class="text-sm">
+                                    Gender<span class="text-[#ea5183]">*</span>
+                                </label>
+                                <input type="text" name="gender" placeholder="Gender"
+                                    class="mt-2 w-full border border-gray-200  px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ea5183] shadow-sm" />
+                            </div>
+
+                            <div>
+                                <label class="text-sm">
+                                    Age<span class="text-[#ea5183]">*</span>
+                                </label>
+                                <input type="number" name="age" placeholder="Age"
+                                    class="mt-2 w-full border border-gray-200  px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ea5183] shadow-sm" />
+                            </div>
+
+                        </div>
+
+                        <div class="mt-6">
+                            <p class="text-sm mb-3">
+                                How did you hear about the festival?<span class="text-[#ea5183]">*</span>
+                            </p>
+
+                            <div class="flex items-center gap-3 text-sm text-gray-700">
+                                <input type="checkbox" name="heard_from"
+                                    class="w-4 h-4 border-gray-300 rounded accent-[#ea5183]" />
+                                <span class="text-sm">Social Media</span>
+                            </div>
+
+                            <p class="text-sm mt-5 mb-3">Official Festival Website</p>
+
+                            <div class="flex flex-wrap gap-6 text-sm text-gray-500" id="options">
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" class="option w-4 h-4 accent-[#ea5183]"
+                                        value="Word of Mouth" />
+                                    Word of Mouth (Friends / Family / Colleagues)
+                                </label>
+
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" class="option w-4 h-4 accent-[#ea5183]"
+                                        value="News / Media Coverage" />
+                                    News / Media Coverage
+                                </label>
+
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" class="option w-4 h-4 accent-[#ea5183]"
+                                        value="Posters / Banners" />
+                                    Posters / Banners / Offline Promotion
+                                </label>
+
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" class="option w-4 h-4 accent-[#ea5183]"
+                                        value="Partner Organizations" />
+                                    Partner Organizations / Institutions
+                                </label>
+                            </div>
+                        </div>
+
+                        <input type="text" id="otherInput"
+                            placeholder="Other (please specify)"
+                            class="mt-4 w-full border border-gray-200  px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ea5183] shadow-sm" />
+
+                        <div class="mt-4 flex items-start gap-2 text-sm text-gray-600">
+                            <input type="checkbox" name="age_consent" checked class="mt-1 w-4 h-4 accent-[#ea5183]" />
+                            <p>
+                                I hereby confirm that I am at least 18 years of age and eligible to register for the
+                                film
+                                festival.
+                            </p>
+                        </div>
+
+                        <button type="submit" id="ticketFromGetOtp"
+                            class="mt-6 border border-[#ea5183] text-[#ea5183] px-6 py-2  hover:bg-[#ea5183] hover:text-white transition">
+                            GET OTP
+                        </button>
+                    </form>
+
+                    <div class="mt-8">
+
+                        <p class="text-sm font-semibold">OTP Verification</p>
+                        <p class="text-xs text-gray-500 mt-1">
+                            Enter the 4-digit verification code that was sent to your phone number and Email
+                            address.
+                        </p>
+
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex gap-3 mt-4" id="otpInputs">
+                                <input maxlength="1"
+                                    class="otp w-12 h-12 border border-gray-300 rounded text-center text-lg" />
+                                <input maxlength="1"
+                                    class="otp w-12 h-12 border border-gray-300 rounded text-center text-lg" />
+                                <input maxlength="1"
+                                    class="otp w-12 h-12 border border-gray-300 rounded text-center text-lg" />
+                                <input maxlength="1"
+                                    class="otp w-12 h-12 border border-gray-300 rounded text-center text-lg" />
+                            </div>
+
+                            <button
+                                class="mt-4 bg-[#ea5183] text-white px-10 py-3  opacity-50 cursor-not-allowed"
+                                id="otpVerifyBtn" disabled>
+                                VERIFY
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="bg-white w-full hidden" id="confirmedTickets">
+                <div class="mx-auto px-4 py-10 bg-white">
+                    <h2 class="text-sm font-semibold mb-6 px-4 md:px-6 ">Booking Summary</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-0">
+
+                        <div class="px-4 md:px-6 md:border-r md:border-gray-300">
+                            <img src="./assets/images/movie1.png"
+                                class="h-auto w-full md:w-auto md:h-[220px] object-cover bg-gray-100" />
+
+                            <p class="mt-4 text-[#ea5183] text-xs font-semibold uppercase">
+                                Movie: Resurrection
+                            </p>
+
+                            <p class="text-xs font-semibold text-gray-700 mt-1">
+                                PVR SAKET SELECT CITY WALK
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                26 MAR 2026 | 9:00 AM - 12:00 PM<br />
+                                SCREEN 1
+                            </p>
+                        </div>
+
+                        <div class="px-4 md:px-6 md:border-r md:border-gray-300">
+                            <img src="./assets/images/movie2.png"
+                                class="h-auto w-full md:w-auto md:h-[220px] object-cover bg-gray-100" />
+
+                            <p class="mt-4 text-[#ea5183] text-xs font-semibold uppercase">
+                                Movie: The Ugly
+                            </p>
+
+                            <p class="text-xs font-semibold text-gray-700 mt-1">
+                                PVR ANUPAM - SAKET
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                27 MAR 2026 | 9:00 AM - 12:00 PM<br />
+                                SCREEN 1
+                            </p>
+                        </div>
+
+                        <div class="px-4 md:px-6 md:border-r md:border-gray-300">
+                            <img src="./assets/images/movie3.png"
+                                class="h-auto w-full md:w-auto md:h-[220px] object-cover bg-gray-100" />
+
+                            <p class="mt-4 text-[#ea5183] text-xs font-semibold uppercase">
+                                Movie: Aar Paar
+                            </p>
+
+                            <p class="text-xs font-semibold text-gray-700 mt-1">
+                                PVR PACIFIC MALL - DWARKA
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                28 MAR 2026 | 9:00 AM - 12:00 PM<br />
+                                SCREEN 1
+                            </p>
+                        </div>
+
+                        <div class="px-4 md:px-6">
+                            <img src="./assets/images/short-movie.png"
+                                class="h-auto w-full md:w-auto md:h-[220px] object-cover bg-gray-100" />
+
+
+                            <p class="mt-4 text-gray-700 text-xs font-semibold uppercase">
+                                Picture Time
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                26 MAR 2026 | 12:00 PM - 2:00 PM
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-10 px-4 md:px-6 font-semibold text-center">
+                    <div class="flex justify-center mb-4">
+                        <img src="./assets/images/confirm-check.png" class="w-12" alt="">
+                    </div>
+
+                    <h1 class="text-lg md:text-3xl tracking-wide text-gray-800">
+                        BOOKING CONFIRMED
+                    </h1>
+                    <p class="text-xs  md:text-md text-gray-500 mt-2">
+                        You'll receive all the booking details over the email
+                    </p>
+                    <p class="text-md md:text-lg text-gray-800 mt-1 uppercase tracking-wider">
+                        Reservation ID : <span>#123456</span>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <img src="./assets/images/Layer 25.png" class="absolute left-0 bottom-0 w-[100px] md:w-[160px]" />
+        <img src="./assets/images/Layer 24.png" class="absolute right-0 bottom-0 w-[150px] md:w-[300px]" />
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="olivrlib/popup-message/popup-message.css" />
+    <script src="olivrlib/popup-message/popup-message.js"></script>
+
+    <script>
+        const movieData = [
+            {
+                pvrData: [
+                    { id:"1", date:"2026-03-26", category:"PVR", title: "PROJECT Y (110 MINS)", cinema: "PVR Saket Select City Walk", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/project-y-movie-poster-01-700x400-1.jpg" },
+                    { id:"2", date:"2026-03-26", category:"PVR", title: "DIVERSION", cinema: "PVR Anupam - Saket", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_DIVERSION.png" },
+                    //{ id:"3", date:"2026-03-26", category:"PVR", title: "THREE WEDDINGS AND ONE ESCAPE", cinema: "PVR ICON – DLF Promenade Mall, Vasant Kunj ", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_Three_WeddingsAndOneEscape.png" },
+                    { id:"4", date:"2026-03-26", category:"PVR", title: "A MOTHER, A SON, AND A MURDER", cinema: "PVR INOX – Janak Place ", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_A MOTHER_A_SON_AND_A_MURDER.jpg" },
+                    { id:"5", date:"2026-03-26", category:"PVR", title: "THE DUPATTA KILLER", cinema: "PVR INOX Pacific – Jasola  ", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_DUPATTA_KILLER.jpg" },
+                    { id:"6", date:"2026-03-26", category:"PVR", title: "IFFD X WIFF, IF, P FOR PAPARAZZI, ANAAR DAANA, THURSDAY SPECIAL", cinema: "PVR INOX – Vishal Enclave, Rajouri Garden", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/if-official-poster.png" },
+                    { id:"7", date:"2026-03-26", category:"PVR", title: "GHANGTAUL", cinema: "PVR Pacific Mall – Dwarka", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Gantaul.jpg" },
+                ],
+                popupData: [
+                    {
+                        time: "12:00 - 2:00 PM",
+                        color: "teal",
+                        movies: [
+                            { id:"15", date:"2026-03-26", category:"POPUP", time: "12:00 - 2:00 PM", title: "MOLAI - MAN BEHIND THE FOREST (96 MINS)", list: ["AUTO QUEENS","ROOM AT THE FARM","DRAPED IN SILENCE"] },
+                            { id:"16", date:"2026-03-26", category:"POPUP", time: "12:00 - 2:00 PM", title: "MOLAI - MAN BEHIND THE FOREST (96 MINS)", list: ["AUTO QUEENS","ROOM AT THE FARM","DRAPED IN SILENCE"] }
+                        ]
+                    },
+                    {   
+                        time: "3:00 - 5:00 PM",
+                        color: "yellow",
+                        movies: [
+                            { id:"17", date:"2026-03-26", category:"POPUP", time: "3:00 - 5:00 PM", title: "ANAAR DAANA  (103 MINS)", list: ["THURSDAY SPECIAL", "P FOR PAPARAZZI","THE UNKNOWN FILMMAKER","WAAI"] },
+                            { id:"18", date:"2026-03-26", category:"POPUP", time: "3:00 - 5:00 PM", title: "ANAAR DAANA  (103 MINS)", list: ["THURSDAY SPECIAL", "P FOR PAPARAZZI","THE UNKNOWN FILMMAKER","WAAI"] },
+                        ]
+                    },
+                    {
+                        time: "6:00 - 8:00 PM",
+                        color: "green",
+                        movies: [
+                            { id:"19", date:"2026-03-26", category:"POPUP", time: "6:00 - 8:00 PM", title: "ACHAPPA'S ALBUM (118 MINS)", list: [] },
+                            { id:"20", date:"2026-03-26", category:"POPUP", time: "6:00 - 8:00 PM", title: "ACHAPPA'S ALBUM (118 MINS)", list: [] },
+                            //{ title: "LAST FRAME (110 MINS)", list: ["ROOM AT THE FARM"] }
+                        ]
+                    }
+                ]
+            },
+
+            {
+                pvrData: [
+
+                    { id:"21", date:"2026-03-27", category:"PVR", title: "THE UGLY", cinema: "PVR Saket Select City Walk", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_The_Ugly.jpg" },
+                    { id:"22", date:"2026-03-27", category:"PVR", title: "PANTRUM", cinema: "PVR Anupam - Saket", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_PANTRUM.jpeg" },
+                    { id:"23", date:"2026-03-27", category:"PVR", title: "MAGAZINE", cinema: "PVR ICON – DLF Promenade Mall, Vasant Kunj ", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_ Magazine.png" },
+                    { id:"24", date:"2026-03-27", category:"PVR", title: "MAGAZINE", cinema: "PVR ICON – DLF Promenade Mall, Vasant Kunj ", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_ Magazine.png" },
+                    { id:"25", date:"2026-03-27", category:"PVR", title: "MAGAZINE", cinema: "PVR ICON – DLF Promenade Mall, Vasant Kunj ", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_ Magazine.png" },
+                    { id:"26", date:"2026-03-27", category:"PVR", title: "MAGAZINE", cinema: "PVR ICON – DLF Promenade Mall, Vasant Kunj ", time: "09:00 AM - 12:00 PM", img: "./assets/images/movies/Poster_ Magazine.png" },
+                    //{ title: "PVR ICON PROMENADE", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie2.png" },
+                    //{ title: "PVR SAKET", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie3.png" },
+                    //{ title: "PVR PRIYA", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie1.png" },
+                    //{ title: "PVR PRIYA", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie2.png" }
+                ],
+                popupData: [
+                    {
+                        time: "12:00 - 2:00 PM",
+                        color: "pink",
+                        movies: [
+                            { id:"35", date:"2026-03-26", category:"POPUP", time: "12:00 - 2:00 PM", title: "MOLAI - MAN BEHIND THE FOREST (96 MINS)", list: ["AUTO QUEENS","ROOM AT THE FARM","DRAPED IN SILENCE"] },
+                            { id:"36", date:"2026-03-26", category:"POPUP", time: "12:00 - 2:00 PM", title: "MOLAI - MAN BEHIND THE FOREST (96 MINS)", list: ["AUTO QUEENS","ROOM AT THE FARM","DRAPED IN SILENCE"] }
+                        ]
+                    },
+                    {
+                        time: "3:00 - 5:00 PM",
+                        color: "blue",
+                        movies: [
+                             { id:"37", date:"2026-03-26", category:"POPUP", time: "3:00 - 5:00 PM", title: "ANAAR DAANA  (103 MINS)", list: ["THURSDAY SPECIAL", "P FOR PAPARAZZI","THE UNKNOWN FILMMAKER","WAAI"] },
+                            { id:"38", date:"2026-03-26", category:"POPUP", time: "3:00 - 5:00 PM", title: "ANAAR DAANA  (103 MINS)", list: ["THURSDAY SPECIAL", "P FOR PAPARAZZI","THE UNKNOWN FILMMAKER","WAAI"] },
+                        ]
+                    },
+                    {
+                        time: "6:00 - 8:00 PM",
+                        color: "green",
+                        movies: [
+                            { id:"39", date:"2026-03-26", category:"POPUP", time: "6:00 - 8:00 PM", title: "NORA  (90 MINS)", list: [] },
+                            { id:"40", date:"2026-03-26", category:"POPUP", time: "6:00 - 8:00 PM", title: "NORA  (90 MINS)", list: [] },
+                        ]
+                    }
+                ]
+            },
+
+            {
+                pvrData: [
+                    { title: "PVR PACIFIC MALL", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie3.png" },
+                    { title: "PVR DWARKA", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie1.png" },
+                    { title: "PVR DWARKA", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie2.png" },
+                    { title: "PVR DWARKA", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie1.png" }
+                ],
+                popupData: [
+                    {
+                        time: "12:00 - 2:00 PM",
+                        color: "yellow",
+                        movies: [
+                            { title: "THE UNKNOWN (100 MINS)", list: ["MOLAI"] },
+                            { title: "SECRET PATH (98 MINS)", list: ["DRAPED IN SILENCE"] }
+                        ]
+                    },
+                    {
+                        time: "3:00 - 5:00 PM",
+                        color: "teal",
+                        movies: [
+                            { title: "CITY LIGHTS (101 MINS)", list: ["ANAAR DAANA"] },
+                            { title: "HIDDEN TRUTH (99 MINS)", list: ["AUTO QUEENS"] }
+                        ]
+                    },
+                    {
+                        time: "6:00 - 8:00 PM",
+                        color: "pink",
+                        movies: [
+                            { title: "FINAL CUT (118 MINS)", list: ["ACHAPPA'S ALBUM"] },
+                            { title: "LAST SHOW (112 MINS)", list: ["ROOM AT THE FARM"] }
+                        ]
+                    }
+                ]
+            },
+
+            {
+                pvrData: [
+                    { title: "PVR ROHINI", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie1.png" },
+                    { title: "PVR NSP", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie2.png" }
+                ],
+                popupData: [
+                    {
+                        time: "12:00 - 2:00 PM",
+                        color: "teal",
+                        movies: [
+                            { title: "HIDDEN TRUTH (92 MINS)", list: ["FOX PAPARAZZI"] },
+                            { title: "SILENT CUT (90 MINS)", list: ["AUTO QUEENS"] }
+                        ]
+                    },
+                    {
+                        time: "3:00 - 5:00 PM",
+                        color: "yellow",
+                        movies: [
+                            { title: "DARK FOREST (100 MINS)", list: ["ROOM AT FARM"] },
+                            { title: "THE JOURNEY (108 MINS)", list: ["UNKNOWN FILMMAKER"] }
+                        ]
+                    },
+                    {
+                        time: "6:00 - 8:00 PM",
+                        color: "green",
+                        movies: [
+                            { title: "FINAL CUT (119 MINS)", list: ["ACHAPPA'S ALBUM"] },
+                            { title: "LAST TAKE (111 MINS)", list: ["ANAAR DAANA"] }
+                        ]
+                    }
+                ]
+            },
+
+            {
+                pvrData: [
+                    { title: "PVR JANAKPURI", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie1.png" },
+                    { title: "PVR JANAKPURI", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie2.png" },
+                    { title: "PVR NOIDA", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie3.png" },
+                    { title: "PVR JANAKPURI", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie1.png" },
+                ],
+                popupData: [
+                    {
+                        time: "12:00 - 2:00 PM",
+                        color: "pink",
+                        movies: [
+                            { title: "SILENT VOICES (87 MINS)", list: ["DRAPED IN SILENCE"] },
+                            { title: "THE UNKNOWN (101 MINS)", list: ["MOLAI"] }
+                        ]
+                    },
+                    {
+                        time: "3:00 - 5:00 PM",
+                        color: "blue",
+                        movies: [
+                            { title: "CITY LIGHTS (105 MINS)", list: ["THURSDAY SPECIAL"] },
+                            { title: "HIDDEN TRUTH (100 MINS)", list: ["AUTO QUEENS"] }
+                        ]
+                    },
+                    {
+                        time: "6:00 - 8:00 PM",
+                        color: "green",
+                        movies: [
+                            { title: "LOST PATH (111 MINS)", list: ["ANAAR DAANA"] },
+                            { title: "FINAL CUT (116 MINS)", list: ["FOX PAPARAZZI"] }
+                        ]
+                    }
+                ]
+            },
+
+            {
+                pvrData: [
+                    { title: "PVR AMBIENCE MALL", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie3.png" },
+                    { title: "PVR AMBIENCE MALL", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie2.png" },
+                    { title: "PVR GURGAON", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie1.png" },
+                    { title: "PVR AMBIENCE MALL", cinema: "PVR SELECT CITY WALK", time: "09:00 AM - 12:00 PM", img: "./assets/images/movie2.png" },
+                ],
+                popupData: [
+                    {
+                        time: "12:00 - 2:00 PM",
+                        color: "yellow",
+                        movies: [
+                            { title: "THE JOURNEY (99 MINS)", list: ["UNKNOWN FILMMAKER"] },
+                            { title: "DARK FOREST (97 MINS)", list: ["ROOM AT FARM"] }
+                        ]
+                    },
+                    {
+                        time: "3:00 - 5:00 PM",
+                        color: "teal",
+                        movies: [
+                            { title: "CITY LIGHTS (102 MINS)", list: ["ANAAR DAANA"] },
+                            { title: "HIDDEN TRUTH (97 MINS)", list: ["AUTO QUEENS"] }
+                        ]
+                    },
+                    {
+                        time: "6:00 - 8:00 PM",
+                        color: "pink",
+                        movies: [
+                            { title: "FINAL CUT (118 MINS)", list: ["ACHAPPA'S ALBUM"] },
+                            { title: "LAST SHOW (113 MINS)", list: ["FOX PAPARAZZI"] }
+                        ]
+                    }
+                ]
+            }
+        ];
+        const selectedMovies = [];
+        const container = document.getElementById("movieContainer");
+        const schedule = document.getElementById("schedule");
+        const tabs = document.querySelectorAll(".tab");
+        let selected = {}; 
+        
+        //${movie.date} ${movie.category} ${movie.id} ${selected[movie.date]?.[movie.category]?.includes(movie.id)}
+        function renderMovies(index) {
+            container.innerHTML = "";
+            schedule.innerHTML = "";
+
+            
+            movieData[index]?.pvrData?.forEach(movie => {
+                 const isChecked = selected[movie.date]?.[movie.category]?.includes(movie.id) || false;
+                
+                const cardHtml = `
+                            <label class="w-[200px] flex-shrink-0
+                                bg-white flex-shrink-0 card-item">
+
+                                <div class="bg-white border border-gray-300 shadow-md hover:shadow-xl transition duration-300 h-[300px] flex flex-col">
+
+                                    <div class="bg-gray-800 text-white text-center py-3 text-sm font-semibold h-[60px] flex items-center justify-center px-2">
+                                        <span class="line-clamp-2">${movie.cinema}</span>
+                                    </div>
+
+                                    <div class="p-2">
+                                        <div class="w-full relative">
+                                            <img src="${movie.img}" class="w-full h-[220px] object-cover object-center" />
+                                            <input type="checkbox" data-id="${movie.id}" data-date="${movie.date}" data-category="${movie.category}" data-name="${movie.title}"  class="absolute top-3 right-3 movie-select w-5 h-5" ${isChecked ? 'checked' : ''} />
+                                        </div>
+
+                                        <!--button class="mt-4 w-full border border-[#ea5183] text-[#ea5183] py-2 rounded-full text-sm hover:bg-pink-50">
+                                            MORE DETAILS
+                                        </button-->
+                                    </div>
+                                </div>
+                            </label>`;
+
+                container.insertAdjacentHTML("beforeend", cardHtml);
+            });
+
+            movieData[index]?.popupData?.forEach((row, i) => {
+                const rowHTML = `
+                            <div class="grid grid-cols-[100px_300px_300px] md:grid-cols-3 border-t row" data-row="${i}">
+                                
+                                <div class="w-[100px] md:w-auto flex items-center justify-center text-sm text-gray-600 border-r py-8 text-center">
+                                    ${row.time.replace(" - ", " - <br>")}
+                                </div>
+
+                                ${createCard(row.movies[0], row.color, i)}
+                                ${createCard(row.movies[1], row.color, i)}
+
+                            </div>
+                            `;
+
+                schedule.insertAdjacentHTML("beforeend", rowHTML);
+            });
+        }
+
+        renderMovies(0);
+
+
+        function createCard(movie, color, rowIndex) {
+            return `
+                <div class="p-4 ${color ? 'border-r' : ''} w-[300px] md:w-auto flex-shrink-0">
+                    <div class="flex bg-${color}-50 border p-4 relative movie-card shadow-sm hover:shadow-md transition" data-row="${rowIndex}">
+                        
+                        <div class="bg-${color}-400 text-white flex flex-col items-center justify-center w-24 h-24 rounded">
+                            <span class="text-xs">SHORT</span>
+                            <span class="font-bold">MOVIE</span>
+                        </div>
+
+                        <div class="ml-4 text-xs space-y-1">
+                            <p class="font-semibold">${movie.title}</p>
+                            ${movie.list.map(item => `<p>${item}</p>`).join("")}
+
+                            <!--button class="mt-2 px-3 py-1 text-xs border border-pink-400 text-[#ea5183] rounded">
+                                KNOW MORE
+                            </button-->
+                        </div>
+
+                        <input type="checkbox" data-id="${movie.id}" data-date="${movie.date}" data-time="${movie.time}" data-category="${movie.category}" data-name="${movie.title}" data-row="${rowIndex}" class="absolute top-2 right-2 movie-select movie-checkbox w-5 h-5" >
+                    </div>
+                </div>`;
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                tabs.forEach(t => t.classList.remove("text-[#ea5183]", "border-[#ea5183]", "border-b-2"));
+                tab.classList.add("text-[#ea5183]", "border-[#ea5183]", "border-b-2");
+
+                renderMovies(tab.dataset.day);
+            });
+        });
+
+
+        // ✅ SCROLL FIX (dynamic width)
+        document.getElementById("scrollRight").onclick = () => {
+            const card = document.querySelector(".card-item");
+            if (!card) return;
+            container.scrollBy({ left: card.clientWidth, behavior: "smooth" });
+        };
+
+        document.getElementById("scrollLeft").onclick = () => {
+            const card = document.querySelector(".card-item");
+            if (!card) return;
+            container.scrollBy({ left: -card.clientWidth, behavior: "smooth" });
+        };
+
+
+        /*container.addEventListener("change", function (e) {
+            if (!e.target.classList.contains("movie-select")) return;
+
+            const checkboxes = container.querySelectorAll(".movie-select");
+
+            checkboxes.forEach(cb => cb.checked = false);
+            e.target.checked = true;
+
+            alert(e.target.dataset.name);
+        });*/
+
+
+        document.addEventListener("change", function (e) {
+            if (!e.target.classList.contains("movie-checkbox")) return;
+
+            const rowIndex = e.target.dataset.row;
+            const name = e.target.dataset.name;
+
+            /*document.querySelectorAll(`.movie-checkbox[data-row="${rowIndex}"]`)
+                .forEach(cb => {
+                    if (cb !== e.target) cb.checked = false;
+                });*/
+
+            const existingIndex = selectedMovies.findIndex(item => item.row === rowIndex);
+            if (existingIndex !== -1) {
+                selectedMovies.splice(existingIndex, 1);
+            }
+
+            if (e.target.checked) {
+                selectedMovies.push({ row: rowIndex, name });
+            }
+
+            console.log(selectedMovies);
+        });
+
+        
+        // structure:
+        // {
+        //   "2026-03-22": {
+        //       PVR: [1],
+        //       POPUP: [3,4,5]
+        //   }
+        // }
+
+        /*{
+            "2026-03-22": {
+                PVR: [1],
+                POPUP: [
+                { id: 3, time: "10:00" },
+                { id: 4, time: "14:00" }
+                ]
+            }
+        }*/
+
+        $(document).on('change', '.movie-select', function () {
+
+            let id = String($(this).data('id'));
+            let date = $(this).data('date');
+            let category = $(this).data('category');
+            let time = $(this).data('time');
+
+            // initialize
+            if (!selected[date]) {
+                selected[date] = { PVR: [], POPUP: [] };
+            }
+
+            if ($(this).is(':checked')) {
+
+                // 🔴 PVR rule (only 1)
+                if (category === 'PVR') {
+                    if (selected[date].PVR.length >= 1) {
+                        alert('Only 1 PVR movie allowed per day');
+                        $(this).prop('checked', false);
+                        return;
+                    }
+                    selected[date].PVR.push(String(id));
+                }
+
+                // 🔵 POPUP rule (max 3)
+                if (category === 'POPUP') {
+                    // ❗ Time conflict check
+                    let sameTime = selected[date].POPUP.some(item => item.time === time);
+
+                    if (sameTime) {
+                        alert('You cannot select two movies at the same time');
+                        $(this).prop('checked', false);
+                        return;
+                    }
+
+                    // ❗ Max 3 check
+                    if (selected[date].POPUP.length >= 3) {
+                        alert('Max 3 POPUP allowed per day');
+                        $(this).prop('checked', false);
+                        return;
+                    }
+
+                    selected[date].POPUP.push({ id, time });
+                }
+
+            } else {
+
+                if (category === 'PVR') {
+                    selected[date].PVR =
+                        selected[date].PVR.filter(item => item !== String(id));
+                }
+
+                if (category === 'POPUP') {
+                    selected[date].POPUP =
+                        selected[date].POPUP.filter(item => item.id !== String(id));
+                }
+                
+                // remove on uncheck
+                //elected[date][category] = selected[date][category].filter(item => item !== String(id));
+            }
+
+            console.log(selected);
+        });
+
+    </script>
+
+    <script>
+        const bookTicketBtn = document.getElementById("bookTicketBtn");
+        const otpVerifyBtn = document.getElementById("otpVerifyBtn");
+        const movieSelection = document.getElementById("movieSelection");
+        const ticketRegistration = document.getElementById("ticketRegistration");
+        const confirmedTickets = document.getElementById("confirmedTickets");
+        let userId = null
+
+        bookTicketBtn?.addEventListener("click", function (e) {
+            movieSelection?.classList.add("hidden")
+            ticketRegistration?.classList.remove("hidden")
+        })
+
+        otpVerifyBtn?.addEventListener("click", async function (e) {
+            otpVerifyBtn?.setAttribute("disabled", true);
+
+            try {
+                const formData = new FormData();
+                formData.append("id", userId);
+                formData.append("otp", getOtpValue() || null);
+
+                const res = await fetch("./web/user/Api.php/verifyOtp", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const obj = await res.json();
+                if (!obj.status) {
+                    fun_popup_message(obj.message || "Something went wrong!")
+                    return;
+                }
+
+
+                ticketRegistration?.classList.add("hidden")
+                confirmedTickets?.classList.remove("hidden")
+
+            } catch (error) {
+                console.error("Error:", error);
+            } finally {
+                otpVerifyBtn?.removeAttribute("disabled");
+            }
+
+        })
+
+        const inputs = document.querySelectorAll(".otp");
+        inputs.forEach((input, index) => {
+
+            // Handle typing
+            input.addEventListener("input", (e) => {
+                let value = e.target.value;
+
+                // Allow only numbers
+                value = value.replace(/[^0-9]/g, "");
+                input.value = value;
+
+                // Move to next input
+                if (value && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+
+                checkAllFilled();
+            });
+
+            // Handle backspace
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Backspace" && !input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        function getOtpValue() {
+            const inputs = document.querySelectorAll(".otp");
+            return [...inputs].map(input => input.value).join("");
+        }
+
+        function checkAllFilled() {
+            const allFilled = [...inputs].every(inp => inp.value !== "");
+
+            otpVerifyBtn.disabled = !allFilled;
+            otpVerifyBtn.classList.toggle("opacity-50", !allFilled);
+            otpVerifyBtn.classList.toggle("cursor-not-allowed", !allFilled);
+        }
+    </script>
+
+    <script>
+        const ticketFromData = document.getElementById("ticketFromData");
+        const ticketFromGetOtp = document.getElementById("ticketFromGetOtp");
+
+        ticketFromData?.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            ticketFromGetOtp?.setAttribute("disabled", true);
+
+            try {
+                const formData = new FormData(ticketFromData);
+                formData.append("heard_from_other", getHeardFrom());
+
+                const res = await fetch("./web/user/Api.php/setRegistration", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const obj = await res.json();
+                if (!obj.status) {
+                    fun_popup_message(obj.message || "Something went wrong!")
+                    return;
+                }
+                userId = obj.uid
+                fun_popup_message(obj.message, "Success")
+                ticketFromData.reset()
+
+            } catch (error) {
+                console.error("Error:", error);
+            } finally {
+                ticketFromGetOtp?.removeAttribute("disabled");
+            }
+        });
+    </script>
+
+    <script>
+        const WebsiteWheckboxes = document.querySelectorAll(".option");
+        const otherInput = document.getElementById("otherInput");
+
+        WebsiteWheckboxes.forEach(cb => {
+            cb.addEventListener("change", () => {
+                if (cb.checked) {
+                    WebsiteWheckboxes.forEach(other => {
+                        if (other !== cb) other.checked = false;
+                    });
+                    otherInput.value = ""; 
+                }
+            });
+        });
+        
+        otherInput.addEventListener("input", () => {
+            if (otherInput.value.trim() !== "") {
+                WebsiteWheckboxes.forEach(cb => cb.checked = false);
+            }
+        });
+
+        function getHeardFrom() {
+            const selected = [...WebsiteWheckboxes].find(cb => cb.checked);
+            return selected ? selected.value : otherInput.value.trim();
+        }
+    </script>
+</body>
+
+</html>
